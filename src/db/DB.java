@@ -9,24 +9,29 @@ import java.util.Properties;
 
 public class DB {
 
-    public static Connection conn;
+    public static Connection conn = null;
 
     public static Connection getConnection(){
-        try {
-            Properties prop = loadProperties();
-            String url = prop.getProperty("dburl");
-            conn = DriverManager.getConnection(url,prop);
-            return conn;
-        } catch (SQLException e) {
-            throw new DbException(e.getMessage());
+        if (conn == null) {
+            try {
+                Properties props = loadProperties();
+                String url = props.getProperty("dburl");
+                conn = DriverManager.getConnection(url, props);
+            }
+            catch (SQLException e) {
+                throw new DbException(e.getMessage());
+            }
         }
+        return conn;
     }
 
     public static void closeConnection(Connection conn){
-        try {
-            conn.close();
-        } catch (SQLException e) {
-            throw new DbException(e.getMessage());
+        if (conn != null) {
+            try {
+                conn.close();
+            } catch (SQLException e) {
+                throw new DbException(e.getMessage());
+            }
         }
     }
 

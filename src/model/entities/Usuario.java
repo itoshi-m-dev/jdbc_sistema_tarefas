@@ -1,5 +1,6 @@
-package entities;
+package model.entities;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -8,11 +9,11 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
-    private LocalDateTime dataCadastro;
+    private Timestamp dataCadastro;
 
     public Usuario(){};
 
-    public Usuario(Integer id, String nome, String email, String senha, LocalDateTime dataCadastro) {
+    public Usuario(Integer id, String nome, String email, String senha, Timestamp dataCadastro) {
         this.id = id;
         this.nome = nome;
         this.email = email;
@@ -52,13 +53,15 @@ public class Usuario {
         this.senha = senha;
     }
 
-    public LocalDateTime getDataCadastro() {
+    public Timestamp getDataCadastro() {
         return dataCadastro;
     }
-
-    public void setDataCadastro(LocalDateTime dataCadastro) {
+    public void setDataCadastro(Timestamp dataCadastro) {
         this.dataCadastro = dataCadastro;
+        
     }
+
+
 
     @Override
     public boolean equals(Object o) {
