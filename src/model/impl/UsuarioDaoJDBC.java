@@ -48,6 +48,7 @@ public class UsuarioDaoJDBC implements DaoUsersJDBC {
 
     @Override
     public void update(Usuario obj) {
+        
 
     }
 
