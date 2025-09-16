@@ -18,15 +18,13 @@ public class Tarefas {
 
     public Tarefas(){};
 
-    public Tarefas(Integer id,
+    public Tarefas(
                    String titulo,
                    String descricao,
                    Timestamp prazo,
                    PrioridadeTarefa prioridade,
                    StatusTarefa status,
                    Timestamp data_criacao, Timestamp data_alteracao, Usuario criado_por_usuario) {
-
-        this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;
         this.prazo = prazo;

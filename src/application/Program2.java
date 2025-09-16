@@ -16,11 +16,12 @@ public class Program2 {
         DaoTarefasJDBC factory = DaoFactory.createTarefasDao();
         Timestamp agora = new Timestamp(System.currentTimeMillis());
         System.out.println("============= test1 insert ==============");
-        Tarefas tf1 = new Tarefas(1, "estudar java", "todos os dias", agora, PrioridadeTarefa.BAIXA, StatusTarefa.CONCLUIDA,
+        Tarefas tf1 = new Tarefas( "estudar java", "todos os dias", agora, PrioridadeTarefa.BAIXA, StatusTarefa.CONCLUIDA,
                 agora, agora, new Usuario(1, "Emanuel", "emanuelmellina@gmail.com", "123456", new Timestamp(System.currentTimeMillis())));
         factory.insert(tf1);
 
-        System.out.println("============= test2 insert ==============");
+        System.out.println("============= test2 delete ==============");
+        factory.deleteById(2);
 
 
     }

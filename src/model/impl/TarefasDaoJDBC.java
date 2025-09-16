@@ -1,6 +1,7 @@
 package model.impl;
 
 import db.DB;
+import db.DbException;
 import model.dao.DaoTarefasJDBC;
 import model.entities.StatusTarefa;
 import model.entities.Tarefas;
@@ -24,18 +25,17 @@ public class TarefasDaoJDBC implements DaoTarefasJDBC {
         PreparedStatement st = null;
         try {
             st = conn.prepareStatement(
-                    "INSERT INTO tarefas (tarefasId, titulo, descricao, prazo, prioridade, stats, data_criacao, data_atualizacao, criado_por_usuario_id) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                    "INSERT INTO tarefas (titulo, descricao, prazo, prioridade, stats, data_criacao, data_atualizacao, criado_por_usuario_id) "
+                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
             );
-            st.setInt(1,obj.getId());
-            st.setString(2, obj.getTitulo());
-            st.setString(3, obj.getDescricao());
-            st.setTimestamp(4, obj.getPrazo());
-            st.setString(5, obj.getPrioridade().name().toLowerCase());
-            st.setString(6, obj.getStatus().name().toLowerCase());
-            st.setTimestamp(7, obj.getData_criacao());
-            st.setTimestamp(8, obj.getData_alteracao());
-            st.setInt(9, obj.getCriado_por_usuario().getId());
+            st.setString(1, obj.getTitulo());
+            st.setString(2, obj.getDescricao());
+            st.setTimestamp(3, obj.getPrazo());
+            st.setString(4, obj.getPrioridade().name().toLowerCase());
+            st.setString(5, obj.getStatus().name().toLowerCase());
+            st.setTimestamp(6, obj.getData_criacao());
+            st.setTimestamp(7, obj.getData_alteracao());
+            st.setInt(8, obj.getCriado_por_usuario().getId());
 
             int affectedRows = st.executeUpdate();
             if (affectedRows > 0) {
@@ -48,8 +48,19 @@ public class TarefasDaoJDBC implements DaoTarefasJDBC {
     }
 
     @Override
-    public void deleteById(Integer Id) {
-        
+    public void deleteById(Integer id) {
+        PreparedStatement st = null;
+        try {
+            st = conn.prepareStatement("delete from tarefas where tarefasId = ? ");
+            st.setInt(1, id);
+
+            int rowsAffected = st.executeUpdate();
+            if (rowsAffected > 0) {
+                System.out.println("Usuario com id: " + id + " deletado com sucesso");
+            }
+        } catch (SQLException e){
+            throw new DbException(e.getMessage());
+        }
 
     }
 

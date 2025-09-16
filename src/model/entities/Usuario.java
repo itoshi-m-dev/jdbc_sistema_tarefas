@@ -14,8 +14,7 @@ public class Usuario {
 
     public Usuario(){};
 
-    public Usuario(Integer id, String nome, String email, String senha, Timestamp dataCadastro,  Tarefas tarefas) {
-        this.id = id;
+    public Usuario(String nome, String email, String senha, Timestamp dataCadastro,  Tarefas tarefas) {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
