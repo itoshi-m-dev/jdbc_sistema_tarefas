@@ -10,8 +10,20 @@ public class Usuario {
     private String email;
     private String senha;
     private Timestamp dataCadastro;
+    private Tarefas tarefas;
 
     public Usuario(){};
+
+    public Usuario(Integer id, String nome, String email, String senha, Timestamp dataCadastro,  Tarefas tarefas) {
+        this.id = id;
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.dataCadastro = dataCadastro;
+        this.tarefas = tarefas;
+
+
+    }
 
     public Usuario(Integer id, String nome, String email, String senha, Timestamp dataCadastro) {
         this.id = id;
@@ -19,6 +31,7 @@ public class Usuario {
         this.email = email;
         this.senha = senha;
         this.dataCadastro = dataCadastro;
+
     }
 
     public Integer getId() {
@@ -61,6 +74,14 @@ public class Usuario {
         
     }
 
+    public Tarefas getTarefas() {
+        return tarefas;
+
+    }
+    public void setTarefas(Tarefas tarefas) {
+        this.tarefas = tarefas;
+    }
+
 
 
     @Override
@@ -73,5 +94,17 @@ public class Usuario {
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
+    }
+
+    @Override
+    public String toString() {
+        return "Usuario{" +
+                "dataCadastro=" + dataCadastro +
+                ", id=" + id +
+                ", nome='" + nome + '\'' +
+                ", email='" + email + '\'' +
+                ", senha='" + senha + '\'' +
+                ", tarefas=" + tarefas +
+                '}';
     }
 }

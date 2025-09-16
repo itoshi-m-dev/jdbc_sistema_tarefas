@@ -5,10 +5,7 @@ import db.DbException;
 import model.dao.DaoUsersJDBC;
 import model.entities.Usuario;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.List;
 
 public class UsuarioDaoJDBC implements DaoUsersJDBC {
@@ -64,17 +61,47 @@ public class UsuarioDaoJDBC implements DaoUsersJDBC {
             throw new DbException("Error: " + e.getMessage());
         }
 
-
-
     }
 
     @Override
     public void deleteById(Integer id) {
-
+        PreparedStatement st = null;
+        try {
+            st = conn.prepareStatement(
+                    "DELETE FROM usuarios WHERE id = ?"
+            );
+            st.setInt(1, id);
+            int affectedRows = st.executeUpdate();
+            if (affectedRows > 0) {
+                System.out.println("Delete concluido com sucesso!");
+            }
+        } catch (SQLException e){
+            throw new DbException("Error: " + e.getMessage());
+        }
     }
 
     @Override
     public Usuario findById(Integer id) {
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try{
+            st = conn.prepareStatement(
+                    "SELECT * FROM usuarios WHERE usuarios.id = ?"
+            );
+            st.setInt(1, id);
+            rs = st.executeQuery();
+            if (rs.next()){
+                Usuario obj = new Usuario();
+                obj.setId(rs.getInt("id"));
+                obj.setNome(rs.getString("nome_usuario"));
+                obj.setEmail(rs.getString("email"));
+                obj.setSenha(rs.getString("senha_hash"));
+                obj.setDataCadastro(rs.getTimestamp("data_cadastro"));
+                return obj;
+            }
+        } catch (SQLException e){
+            throw new DbException("Error: " + e.getMessage());
+        }
         return null;
     }
 
