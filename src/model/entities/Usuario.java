@@ -99,11 +99,11 @@ public class Usuario {
     @Override
     public String toString() {
         return "Usuario{" +
-                "dataCadastro=" + dataCadastro +
-                ", id=" + id +
+                "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", email='" + email + '\'' +
                 ", senha='" + senha + '\'' +
+                ", dataCadastro=" + dataCadastro +
                 ", tarefas=" + tarefas +
                 '}';
     }

@@ -8,6 +8,8 @@ import model.entities.Usuario;
 
 import java.sql.Connection;
 import java.sql.Timestamp;
+import java.util.List;
+import java.util.Map;
 
 public class Program {
     public static void main(String[] args) {
@@ -33,6 +35,14 @@ public class Program {
 
         System.out.println("======= test4 findById========");
         System.out.println(daoFactoryUser.findById(7));
+        System.out.println("------------------------------");
+
+        System.out.println("======= test5 findAll========");
+       List<Usuario> list= daoFactoryUser.findAll();
+      for (Usuario usuario : list) {
+          System.out.println(usuario);
+      }
+
         System.out.println("------------------------------");
 
 

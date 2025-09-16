@@ -1,5 +1,6 @@
 package model.entities;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -7,21 +8,23 @@ public class Tarefas {
     private Integer id;
     private String titulo;
     private String descricao;
-    private LocalDateTime prazo;
+    private Timestamp prazo;
     private PrioridadeTarefa prioridade;
     private StatusTarefa status;
-    private LocalDateTime data_criacao;
-    private LocalDateTime data_alteracao;
+    private Timestamp data_criacao;
+    private Timestamp data_alteracao;
+
+    private Usuario criado_por_usuario;
 
     public Tarefas(){};
 
     public Tarefas(Integer id,
                    String titulo,
                    String descricao,
-                   LocalDateTime prazo,
+                   Timestamp prazo,
                    PrioridadeTarefa prioridade,
                    StatusTarefa status,
-                   LocalDateTime data_criacao, LocalDateTime data_alteracao) {
+                   Timestamp data_criacao, Timestamp data_alteracao, Usuario criado_por_usuario) {
 
         this.id = id;
         this.titulo = titulo;
@@ -31,23 +34,10 @@ public class Tarefas {
         this.status = status;
         this.data_criacao = data_criacao;
         this.data_alteracao = data_alteracao;
+        this.criado_por_usuario = criado_por_usuario;
     }
 
-    public LocalDateTime getData_alteracao() {
-        return data_alteracao;
-    }
 
-    public void setData_alteracao(LocalDateTime data_alteracao) {
-        this.data_alteracao = data_alteracao;
-    }
-
-    public LocalDateTime getData_criacao() {
-        return data_criacao;
-    }
-
-    public void setData_criacao(LocalDateTime data_criacao) {
-        this.data_criacao = data_criacao;
-    }
 
     public String getDescricao() {
         return descricao;
@@ -65,13 +55,6 @@ public class Tarefas {
         this.id = id;
     }
 
-    public LocalDateTime getPrazo() {
-        return prazo;
-    }
-
-    public void setPrazo(LocalDateTime prazo) {
-        this.prazo = prazo;
-    }
 
     public PrioridadeTarefa getPrioridade() {
         return prioridade;
@@ -97,6 +80,38 @@ public class Tarefas {
         this.titulo = titulo;
     }
 
+    public Timestamp getData_alteracao() {
+        return data_alteracao;
+    }
+
+    public void setData_alteracao(Timestamp data_alteracao) {
+        this.data_alteracao = data_alteracao;
+    }
+
+    public Timestamp getData_criacao() {
+        return data_criacao;
+    }
+
+    public void setData_criacao(Timestamp data_criacao) {
+        this.data_criacao = data_criacao;
+    }
+
+    public Timestamp getPrazo() {
+        return prazo;
+    }
+
+    public void setPrazo(Timestamp prazo) {
+        this.prazo = prazo;
+    }
+
+    public Usuario getCriado_por_usuario() {
+        return criado_por_usuario;
+    }
+
+    public void setCriado_por_usuario(Usuario criado_por_usuario) {
+        this.criado_por_usuario = criado_por_usuario;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -107,6 +122,21 @@ public class Tarefas {
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
+    }
+
+    @Override
+    public String toString() {
+        return "Tarefas{" +
+                "criado_por_usuario=" + criado_por_usuario +
+                ", id=" + id +
+                ", titulo='" + titulo + '\'' +
+                ", descricao='" + descricao + '\'' +
+                ", prazo=" + prazo +
+                ", prioridade=" + prioridade +
+                ", status=" + status +
+                ", data_criacao=" + data_criacao +
+                ", data_alteracao=" + data_alteracao +
+                '}';
     }
 
 

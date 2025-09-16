@@ -3,6 +3,7 @@ package model.dao;
 import model.entities.Usuario;
 
 import java.util.List;
+import java.util.Map;
 
 public interface DaoUsersJDBC {
     void insert(Usuario obj);

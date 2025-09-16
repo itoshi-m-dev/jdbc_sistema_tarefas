@@ -1,12 +1,16 @@
 package model.impl;
 
+import com.mysql.cj.protocol.Resultset;
 import db.DBExecute;
 import db.DbException;
 import model.dao.DaoUsersJDBC;
 import model.entities.Usuario;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class UsuarioDaoJDBC implements DaoUsersJDBC {
     public Connection conn;
@@ -107,6 +111,26 @@ public class UsuarioDaoJDBC implements DaoUsersJDBC {
 
     @Override
     public List<Usuario> findAll() {
-        return List.of();
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try {
+            st = conn.prepareStatement(
+                    "SELECT * FROM usuarios ORDER BY nome_usuario"
+            );
+            rs = st.executeQuery();
+            List<Usuario> mapaUsuarios = new ArrayList<>();
+            while (rs.next()){
+                Usuario obj = new Usuario();
+                obj.setId(rs.getInt("id"));
+                obj.setNome(rs.getString("nome_usuario"));
+                obj.setEmail(rs.getString("email"));
+                obj.setSenha(rs.getString("senha_hash"));
+                obj.setDataCadastro(rs.getTimestamp("data_cadastro"));
+                mapaUsuarios.add(obj);
+            }
+            return mapaUsuarios;
+        } catch (SQLException e){
+            throw new DbException("Error: " + e.getMessage());
+    }
     }
 }
