@@ -48,7 +48,23 @@ public class UsuarioDaoJDBC implements DaoUsersJDBC {
 
     @Override
     public void update(Usuario obj) {
-        
+        PreparedStatement st = null;
+        try {
+            st = conn.prepareStatement(
+                    "UPDATE usuarios SET nome_usuario = ? WHERE id = ?"
+            );
+            st.setString(1, obj.getNome());
+            st.setInt(2, obj.getId());
+
+            int affectedRows = st.executeUpdate();
+            if (affectedRows > 0) {
+                System.out.println("Update concluido com sucesso! ");
+            }
+        } catch (SQLException e){
+            throw new DbException("Error: " + e.getMessage());
+        }
+
+
 
     }
 
